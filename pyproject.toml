@@ -1,0 +1,32 @@
+[project]
+name = "icpig"
+version = "0.1.0"
+description = "Multivariate intracranial pressure (ICP) forecasting and intracranial hypertension prediction"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.13",
+    "pandas>=2.2",
+    "pyarrow>=17.0",
+    "scikit-learn>=1.5",
+    "lightgbm>=4.3",
+    "xgboost>=2.1",
+    "catboost>=1.2",
+    "wfdb>=4.1.2",
+    "h5py>=3.11",
+    "torch>=2.7",
+    "einops>=0.8",
+    "huggingface_hub>=0.26",
+    "safetensors>=0.4",
+    "requests>=2.32",
+    "urllib3>=2.2",
+    "tqdm>=4.66",
+    "matplotlib>=3.9",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

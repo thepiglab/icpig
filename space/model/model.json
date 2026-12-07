@@ -1,0 +1,10 @@
+{
+  "file": "icpig_1m_small_p12_xcad_int8.onnx",
+  "name": "icpig-1m-small-p12",
+  "params": "13.0M",
+  "sizeMB": 15.1,
+  "ctx": 2880,
+  "patchLen": 12,
+  "horizon": 60,
+  "note": ""
+}

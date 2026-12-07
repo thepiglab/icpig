@@ -1,0 +1,46 @@
+# Datasets, run outputs, caches, and checkpoints stay outside git
+/data/
+/runs/
+/runs_metrics/
+/results/
+/third_party/
+/cache/
+/logs/
+/tmp/
+
+# Local environment & cluster-specific overrides
+venv/
+.venv/
+.claude/
+uv.lock
+slurm/env.sh
+.sanitize_local_patterns
+.env
+.env.*
+
+# Model binaries, waveforms, and large archives
+space/model/*.onnx
+*.onnx
+*.dat
+*.hea
+*.npz
+*.npy
+*.parquet
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.zip
+*.tar
+*.gz
+
+# Python & OS artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.egg-info/

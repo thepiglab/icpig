@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{if(!localStorage.getItem("icpig-theme-v2")){localStorage.removeItem("icpig-theme");localStorage.setItem("icpig-theme-v2","1")}var t=localStorage.getItem("icpig-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICPig</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="screen">
+<header class="top">
+  <h1>ICPig</h1>
+  <span class="tag">Intracranial pressure forecasting, running in your browser</span>
+  <span id="status" class="status">Loading model…</span>
+  <button id="theme" class="icon" aria-label="Switch between light and dark"></button>
+</header>
+
+<main class="app">
+  <nav id="samples" class="samples" aria-label="Recordings"></nav>
+
+  <section class="viewer">
+    <div class="bar">
+      <div class="seg" id="mode" role="group" aria-label="Mode">
+        <button data-mode="live" aria-pressed="true">Live</button>
+        <button data-mode="full" aria-pressed="false">Full record</button>
+      </div>
+      <button id="play" class="icon" aria-label="Play"></button>
+      <label class="speed">
+        <select id="speed" aria-label="Playback speed">
+          <option value="5">5 min/s</option>
+          <option value="20" selected>20 min/s</option>
+          <option value="60">1 h/s</option>
+        </select>
+      </label>
+      <span id="clock" class="clock"></span>
+      <span id="progress" class="progress"></span>
+    </div>
+    <p id="modehint" class="modehint"></p>
+
+    <div class="legend" id="legend">
+      <button data-show="meas" aria-pressed="true" data-tip="The pressure actually recorded at the bedside. Click to hide or show."><i class="sw meas"></i>Measured ICP</button>
+      <button data-show="fan" aria-pressed="true" data-tip="The model's forecast from “now”: the line is its best guess, the shading is the range it expects (50%, 80% and 90% bands). Click to hide or show."><i class="sw fan"></i>Forecast, next 60 min</button>
+      <span class="grp">
+        <button data-show="trace" aria-pressed="true" data-tip="Hindsight check. For every past moment, this is what the model had predicted for it that long beforehand. The closer it hugs the measured line, the better the forecasts were. Click to hide or show."><i class="sw trace"></i>What it had predicted</button>
+        <select id="lead" aria-label="How long before each moment the prediction was made">
+          <option value="1">1 min</option>
+          <option value="5" selected>5 min</option>
+          <option value="15">15 min</option>
+          <option value="30">30 min</option>
+          <option value="60">60 min</option>
+        </select>
+        <span>before</span>
+      </span>
+      <span class="grp" data-tip="The red strip under the chart. At each moment, how likely the model thought it was that ICP would reach 20 mmHg within the following hour. Pale means unlikely, solid red means almost certain."><i class="sw risk"></i>Risk of reaching 20 mmHg within the hour</span>
+    </div>
+
+    <div class="stage">
+      <div class="g-over">record</div>
+      <canvas id="overview"></canvas>
+      <div id="gutter" class="gutter"></div>
+      <canvas id="detail"></canvas>
+    </div>
+  </section>
+
+  <aside class="read">
+    <div class="now">
+      <div class="lab">ICP now</div>
+      <div class="big"><span id="r-icp">–</span><small>mmHg</small></div>
+    </div>
+
+    <div class="block">
+      <div class="lab">Forecast</div>
+      <table id="r-fc">
+        <tr><th>+15 min</th><td>–</td><td class="rng"></td></tr>
+        <tr><th>+30 min</th><td>–</td><td class="rng"></td></tr>
+        <tr><th>+60 min</th><td>–</td><td class="rng"></td></tr>
+      </table>
+    </div>
+
+    <div class="block">
+      <div class="lab">Chance of ICP ≥ 20 within</div>
+      <div id="r-risk" class="risk">
+        <div><span>15 min</span><i><b></b></i><em>–</em></div>
+        <div><span>30 min</span><i><b></b></i><em>–</em></div>
+        <div><span>60 min</span><i><b></b></i><em>–</em></div>
+      </div>
+    </div>
+
+    <div class="block" id="score" hidden>
+      <div class="lab" id="s-title">Accuracy</div>
+      <table id="r-score">
+        <tr data-tip="Average gap between the model's best guess and what was then measured."><th>Model error</th><td id="s-mae">–</td></tr>
+        <tr data-tip="The same gap if you simply assumed ICP would not change. The model should beat this."><th>No-change guess</th><td id="s-pers">–</td></tr>
+        <tr data-tip="How often the measured value landed inside the model's 90% range. Should be close to 90%."><th>Inside 90% range</th><td id="s-cov">–</td></tr>
+      </table>
+    </div>
+  </aside>
+</main>
+<a class="more" href="#how">How it works<svg viewBox="0 0 12 12"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</div>
+
+<section class="how" id="how">
+  <h2>How it works</h2>
+
+  <h3>What the model reads</h3>
+  <p>Up to <b>48 hours</b> of history ending at “now”: ICP, plus whichever other vitals the monitor recorded. The history is cut into <b>12-minute patches</b> and each patch becomes one token. A signal that is missing, or that you withhold, is <b>masked</b> rather than filled in.</p>
+  <figure class="fig">
+    <canvas data-fig="context" style="height:210px" role="img" aria-label="Animation: three vital-sign traces scroll in from the right and are divided into 12-minute patches; each completed patch adds one token to a row below. A missing stretch of one signal is left blank and marked as masked."></canvas>
+    <figcaption><b>Vitals to tokens.</b> Three signals stand in for up to eleven. Illustration with a made-up signal.</figcaption>
+  </figure>
+
+  <h3>What it predicts</h3>
+  <p>One run produces the whole next hour at once: for each of the 60 coming minutes, a <b class="acc">best guess</b> and a <b>range</b> around it. The range widens with distance, because the further ahead, the less the model can know. In Live it is rerun as each new minute arrives.</p>
+  <figure class="fig">
+    <canvas data-fig="fan" style="height:220px" role="img" aria-label="Animation: a measured line runs up to now; a forecast fan grows out to 60 minutes with a central best-guess line and a shaded range; then what actually happened is drawn through the fan and stays inside it."></canvas>
+    <figcaption><b>The fan.</b> The line is the best guess (the median). The shading is where the model expects ICP to fall 50%, 80% and 90% of the time. Illustration.</figcaption>
+  </figure>
+
+  <h3>Checking it in hindsight</h3>
+  <p>The thin line in the viewer replays one slice of past forecasts. Set to <b>60 min</b>, each point is what the model said an hour before that moment; set to <b>1 min</b>, a minute before. Same model, same data: only how early the prediction was made changes. Short settings hug the measured line; long ones lag and miss sudden changes. Full record scores that gap against simply assuming ICP stays where it is.</p>
+  <figure class="fig">
+    <canvas data-fig="replay" style="height:260px" role="img" aria-label="Animation: as now moves along a measured line, two points on each forecast fan draw lines: the point 5 minutes ahead draws a line that almost sits on the measured one, and the far end 60 minutes ahead draws a line that lags and misses turns."></canvas>
+    <figcaption><b>Points on the fan are pens.</b> As “now” moves, the +5 min point traces the blue line and the +60 min end the orange one. Five minutes ahead the model barely misses; an hour ahead it lags. Illustration.</figcaption>
+  </figure>
+
+  <h3>Using the other vitals</h3>
+  <p>ICP is never forecast alone. Blood pressure, perfusion pressure, heart rate, oxygen and breathing go in too, because they often move <b>before</b> ICP does. Withhold them (click a vital’s name in the viewer) and the model falls back on ICP’s own history: the range widens and turns get noticed later. On our held-out Barcelona patients, the larger model lost ground without them: average error rose from 2.29 to 2.34 mmHg, and new crises became harder to spot early.</p>
+  <figure class="fig">
+    <canvas data-fig="vitals" style="height:250px" role="img" aria-label="Animation: blood pressure starts rising shortly before now. With it, the forecast bends upward and follows the rise that then happens. When blood pressure is withheld, the forecast stays flat and wide and misses the rise."></canvas>
+    <figcaption><b>Same moment, with and without ABP.</b> Blood pressure climbs first; with it the forecast bends with the rise, without it the forecast stays flat and wide. Illustration.</figcaption>
+  </figure>
+
+  <h3>Risk of reaching 20</h3>
+  <p>Sustained ICP above <b class="red">20 mmHg</b> is the usual threshold for treatment. The red strip is the model’s probability of getting there within 15, 30 and 60 minutes, read off the same forecast. It earns its place when it turns red <b>before</b> the measured line arrives.</p>
+  <figure class="fig">
+    <canvas data-fig="risk" style="height:230px" role="img" aria-label="Animation: pressure rises towards a dashed 20 mmHg line. A strip underneath turns red while the pressure is still below the line; a bracket then marks the lead time between the strip turning red and the pressure crossing."></canvas>
+    <figcaption><b>Warning before crossing.</b> The gap between the strip turning red and the pressure crossing 20 is the lead time. Illustration.</figcaption>
+  </figure>
+
+  <h3>Why it fits in a browser</h3>
+  <p>The accurate model is a <b>1.5-billion-parameter</b> Chronos-3 fine-tuned on ICU recordings, far too large to ship. A <b>13-million-parameter</b> student (<code>icpig-1m-small-p12</code>) is distilled to match its forecasts and INT8-quantized to a <b>15.1 MB</b> ONNX file that runs entirely on this device — reaching <b>1.522 CRPS / 2.28 mmHg MAE</b> on held-out Barcelona SICU patients. Nothing is uploaded. <span id="how-note"></span></p>
+  <figure class="fig">
+    <canvas data-fig="distill" style="height:190px" role="img" aria-label="Animation: the same history goes into a large teacher model and a small student. The student's forecast fan starts different from the teacher's and moves to match it."></canvas>
+    <figcaption><b>Teacher and student.</b> Both read the same history; training shrinks the difference between their forecasts. Illustration.</figcaption>
+  </figure>
+</section>
+
+<footer>
+  <p>Recordings: <a href="https://physionet.org/content/charisdb/1.0.0/">CHARIS</a> (ODC-By 1.0), 13 severe-TBI patients the model never trained on, and
+  <a href="https://physionet.org/content/barcelona-sicu-signals/1.0.0/">Hospital Clínic de Barcelona SICU</a> (CC BY 4.0), held-out patients. Both via PhysioNet, resampled to one value per minute.</p>
+</footer>
+
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,924 @@
+{
+  "campaign": "icpig \u2014 Pure Single-Model Multivariate ICP Forecasting (0/837 leakage, 970,364 windows)",
+  "browser_onnx_suite": {
+    "icpig_1m_small_p12_xcad": {
+      "val": {
+        "crps": 1.4765,
+        "mae": 2.2203,
+        "skill_pct": 14.09,
+        "cov90_pct": 87.78,
+        "ih20_auroc_30m": 0.9675,
+        "onset20_auroc_30m": 0.8568
+      },
+      "test": {
+        "crps": 1.3626,
+        "mae": 2.1459,
+        "skill_pct": 15.39,
+        "cov90_pct": 88.24,
+        "ih20_auroc_30m": 0.9696,
+        "onset20_auroc_30m": 0.8947
+      },
+      "test_barcelona": {
+        "crps": 1.5181,
+        "mae": 2.2735,
+        "skill_pct": 14.24,
+        "cov90_pct": 88.59,
+        "ih20_auroc_30m": 0.9631,
+        "onset20_auroc_30m": 0.8166
+      },
+      "ext_mimic4": {
+        "crps": 1.24,
+        "mae": 1.8776,
+        "skill_pct": 14.99,
+        "cov90_pct": 87.45,
+        "ih20_auroc_30m": 0.9864,
+        "onset20_auroc_30m": 0.8898
+      },
+      "ext_charis": {
+        "crps": 2.6914,
+        "mae": 4.1304,
+        "skill_pct": 8.25,
+        "cov90_pct": 87.07,
+        "ih20_auroc_30m": 0.9645,
+        "onset20_auroc_30m": 0.8146
+      },
+      "onnx": {
+        "int8_onnx": "icpig_1m_small_p12_xcad_int8.onnx",
+        "int8_mb": 15.1,
+        "int8_cpu_b1_ms": 21.09,
+        "int8_max_abs_err": 0.2588,
+        "fp32_max_abs_err": 6e-06,
+        "int8_test_barcelona_crps": 1.5216,
+        "int8_test_barcelona_mae": 2.2784,
+        "int8_test_barcelona_ih20": 0.9627,
+        "int8_ext_charis_crps": 2.694,
+        "int8_ext_charis_mae": 4.1435,
+        "int8_ext_charis_ih20": 0.9639
+      }
+    },
+    "icpig_1m_nano_p12_xcad": {
+      "val": {
+        "crps": 1.4736,
+        "mae": 2.2234,
+        "skill_pct": 13.97,
+        "cov90_pct": 87.96,
+        "ih20_auroc_30m": 0.9669,
+        "onset20_auroc_30m": 0.8533
+      },
+      "test": {
+        "crps": 1.3639,
+        "mae": 2.1506,
+        "skill_pct": 15.2,
+        "cov90_pct": 88.09,
+        "ih20_auroc_30m": 0.9693,
+        "onset20_auroc_30m": 0.893
+      },
+      "test_barcelona": {
+        "crps": 1.5318,
+        "mae": 2.2881,
+        "skill_pct": 13.69,
+        "cov90_pct": 88.38,
+        "ih20_auroc_30m": 0.9629,
+        "onset20_auroc_30m": 0.8143
+      },
+      "ext_mimic4": {
+        "crps": 1.2433,
+        "mae": 1.8788,
+        "skill_pct": 14.94,
+        "cov90_pct": 87.52,
+        "ih20_auroc_30m": 0.9859,
+        "onset20_auroc_30m": 0.887
+      },
+      "ext_charis": {
+        "crps": 2.695,
+        "mae": 4.133,
+        "skill_pct": 8.19,
+        "cov90_pct": 87.06,
+        "ih20_auroc_30m": 0.9648,
+        "onset20_auroc_30m": 0.8165
+      },
+      "onnx": {
+        "int8_onnx": "icpig_1m_nano_p12_xcad_int8.onnx",
+        "int8_mb": 5.39,
+        "int8_cpu_b1_ms": 9.29,
+        "int8_max_abs_err": 0.4504,
+        "fp32_max_abs_err": 6e-06,
+        "int8_test_barcelona_crps": 1.5338,
+        "int8_test_barcelona_mae": 2.2906,
+        "int8_test_barcelona_ih20": 0.963,
+        "int8_ext_charis_crps": 2.6946,
+        "int8_ext_charis_mae": 4.1433,
+        "int8_ext_charis_ih20": 0.9643
+      }
+    },
+    "icpig_1m_small_p8_xcad": {
+      "val": {
+        "crps": 1.4741,
+        "mae": 2.2199,
+        "skill_pct": 14.1,
+        "cov90_pct": 87.92,
+        "ih20_auroc_30m": 0.9677,
+        "onset20_auroc_30m": 0.8578
+      },
+      "test": {
+        "crps": 1.3611,
+        "mae": 2.1429,
+        "skill_pct": 15.51,
+        "cov90_pct": 88.22,
+        "ih20_auroc_30m": 0.9701,
+        "onset20_auroc_30m": 0.8963
+      },
+      "test_barcelona": {
+        "crps": 1.5342,
+        "mae": 2.306,
+        "skill_pct": 13.01,
+        "cov90_pct": 88.81,
+        "ih20_auroc_30m": 0.9629,
+        "onset20_auroc_30m": 0.8149
+      },
+      "ext_mimic4": {
+        "crps": 1.2379,
+        "mae": 1.869,
+        "skill_pct": 15.38,
+        "cov90_pct": 87.21,
+        "ih20_auroc_30m": 0.9863,
+        "onset20_auroc_30m": 0.8912
+      },
+      "ext_charis": {
+        "crps": 2.6781,
+        "mae": 4.1202,
+        "skill_pct": 8.47,
+        "cov90_pct": 87.18,
+        "ih20_auroc_30m": 0.9647,
+        "onset20_auroc_30m": 0.8151
+      },
+      "onnx": {
+        "int8_onnx": "icpig_1m_small_p8_xcad_int8.onnx",
+        "int8_mb": 15.28,
+        "int8_cpu_b1_ms": 41.69,
+        "int8_max_abs_err": 0.2172,
+        "fp32_max_abs_err": 6e-06,
+        "int8_test_barcelona_crps": 1.5403,
+        "int8_test_barcelona_mae": 2.3106,
+        "int8_test_barcelona_ih20": 0.9627,
+        "int8_ext_charis_crps": 2.6788,
+        "int8_ext_charis_mae": 4.1181,
+        "int8_ext_charis_ih20": 0.9641
+      }
+    },
+    "icpig_1m_pro_p8_xcad": {
+      "val": {
+        "crps": 1.4811,
+        "mae": 2.2377,
+        "skill_pct": 13.42,
+        "cov90_pct": 87.64,
+        "ih20_auroc_30m": 0.9667,
+        "onset20_auroc_30m": 0.8515
+      },
+      "test": {
+        "crps": 1.3642,
+        "mae": 2.1452,
+        "skill_pct": 15.41,
+        "cov90_pct": 88.03,
+        "ih20_auroc_30m": 0.9689,
+        "onset20_auroc_30m": 0.8913
+      },
+      "test_barcelona": {
+        "crps": 1.5214,
+        "mae": 2.2734,
+        "skill_pct": 14.25,
+        "cov90_pct": 88.62,
+        "ih20_auroc_30m": 0.9652,
+        "onset20_auroc_30m": 0.8236
+      },
+      "ext_mimic4": {
+        "crps": 1.2345,
+        "mae": 1.8744,
+        "skill_pct": 15.14,
+        "cov90_pct": 87.5,
+        "ih20_auroc_30m": 0.9862,
+        "onset20_auroc_30m": 0.8876
+      },
+      "ext_charis": {
+        "crps": 2.6762,
+        "mae": 4.1156,
+        "skill_pct": 8.57,
+        "cov90_pct": 86.67,
+        "ih20_auroc_30m": 0.9646,
+        "onset20_auroc_30m": 0.8142
+      },
+      "onnx": {
+        "int8_onnx": "icpig_1m_pro_p8_xcad_int8.onnx",
+        "int8_mb": 19.4,
+        "int8_cpu_b1_ms": 40.54,
+        "int8_max_abs_err": 0.2534,
+        "fp32_max_abs_err": 6e-06,
+        "int8_test_barcelona_crps": 1.5253,
+        "int8_test_barcelona_mae": 2.2794,
+        "int8_test_barcelona_ih20": 0.965,
+        "int8_ext_charis_crps": 2.6794,
+        "int8_ext_charis_mae": 4.1225,
+        "int8_ext_charis_ih20": 0.964
+      }
+    },
+    "icpig_10s_small_12h_p18_r64": {
+      "val": {
+        "crps": 1.4265,
+        "mae": 1.993,
+        "skill_pct": 11.95,
+        "cov90_pct": 87.88,
+        "ih20_auroc_30m": 0.9918,
+        "onset20_auroc_30m": 0.9212
+      },
+      "test": {
+        "crps": 1.1069,
+        "mae": 1.657,
+        "skill_pct": 18.02,
+        "cov90_pct": 87.2,
+        "ih20_auroc_30m": 0.9683,
+        "onset20_auroc_30m": 0.849
+      },
+      "test_barcelona": {
+        "crps": 1.2872,
+        "mae": 1.8739,
+        "skill_pct": 13.12,
+        "cov90_pct": 86.87,
+        "ih20_auroc_30m": 0.99,
+        "onset20_auroc_30m": 0.9008
+      },
+      "ext_mimic4": {
+        "crps": 1.0997,
+        "mae": 1.6221,
+        "skill_pct": 12.41,
+        "cov90_pct": 85.68,
+        "ih20_auroc_30m": 0.9901,
+        "onset20_auroc_30m": 0.8936
+      },
+      "ext_charis": {
+        "crps": 2.8904,
+        "mae": 4.3525,
+        "skill_pct": 7.62,
+        "cov90_pct": 85.21,
+        "ih20_auroc_30m": 0.9877,
+        "onset20_auroc_30m": 0.888
+      },
+      "onnx": {
+        "int8_onnx": "icpig_10s_small_12h_p18_r64_int8.onnx",
+        "int8_mb": 15.11,
+        "int8_cpu_b1_ms": 28.58,
+        "int8_max_abs_err": 0.2908,
+        "fp32_max_abs_err": 8e-06,
+        "int8_test_barcelona_crps": 1.289,
+        "int8_test_barcelona_mae": 1.8749,
+        "int8_test_barcelona_ih20": 0.9902,
+        "int8_ext_charis_crps": 2.8989,
+        "int8_ext_charis_mae": 4.3661,
+        "int8_ext_charis_ih20": 0.9878
+      }
+    },
+    "icpig_10s_nano_12h_p18_xcad": {
+      "val": {
+        "crps": 1.4282,
+        "mae": 1.997,
+        "skill_pct": 11.77,
+        "cov90_pct": 88.28,
+        "ih20_auroc_30m": 0.9916,
+        "onset20_auroc_30m": 0.9175
+      },
+      "test": {
+        "crps": 1.1137,
+        "mae": 1.679,
+        "skill_pct": 16.94,
+        "cov90_pct": 87.73,
+        "ih20_auroc_30m": 0.9722,
+        "onset20_auroc_30m": 0.8691
+      },
+      "test_barcelona": {
+        "crps": 1.2864,
+        "mae": 1.8627,
+        "skill_pct": 13.64,
+        "cov90_pct": 87.46,
+        "ih20_auroc_30m": 0.9896,
+        "onset20_auroc_30m": 0.9024
+      },
+      "ext_mimic4": {
+        "crps": 1.0917,
+        "mae": 1.6238,
+        "skill_pct": 12.32,
+        "cov90_pct": 87.04,
+        "ih20_auroc_30m": 0.9896,
+        "onset20_auroc_30m": 0.8867
+      },
+      "ext_charis": {
+        "crps": 2.9556,
+        "mae": 4.4854,
+        "skill_pct": 4.8,
+        "cov90_pct": 84.83,
+        "ih20_auroc_30m": 0.9879,
+        "onset20_auroc_30m": 0.891
+      },
+      "onnx": {
+        "int8_onnx": "icpig_10s_nano_12h_p18_xcad_int8.onnx",
+        "int8_mb": 5.39,
+        "int8_cpu_b1_ms": 10.54,
+        "int8_max_abs_err": 0.3351,
+        "fp32_max_abs_err": 9e-06,
+        "int8_test_barcelona_crps": 1.2851,
+        "int8_test_barcelona_mae": 1.862,
+        "int8_test_barcelona_ih20": 0.9894,
+        "int8_ext_charis_crps": 2.9598,
+        "int8_ext_charis_mae": 4.5083,
+        "int8_ext_charis_ih20": 0.9878
+      }
+    },
+    "icpig_4h_small_p18_1p5b": {
+      "val": {
+        "crps": 1.9925,
+        "mae": 3.0945,
+        "skill_pct": 16.09,
+        "cov90_pct": 87.64,
+        "ih20_auroc_30m": 0.9532,
+        "onset20_auroc_30m": 0.777
+      },
+      "test": {
+        "crps": 1.7067,
+        "mae": 2.7743,
+        "skill_pct": 17.95,
+        "cov90_pct": 89.1,
+        "ih20_auroc_30m": 0.9508,
+        "onset20_auroc_30m": 0.8219
+      },
+      "test_barcelona": {
+        "crps": 2.2801,
+        "mae": 3.5804,
+        "skill_pct": 11.52,
+        "cov90_pct": 87.43,
+        "ih20_auroc_30m": 0.9519,
+        "onset20_auroc_30m": 0.748
+      },
+      "ext_mimic4": {
+        "crps": 1.6901,
+        "mae": 2.6769,
+        "skill_pct": 13.21,
+        "cov90_pct": 87.61,
+        "ih20_auroc_30m": 0.9739,
+        "onset20_auroc_30m": 0.7543
+      },
+      "ext_charis": {
+        "crps": 3.7796,
+        "mae": 5.7995,
+        "skill_pct": 7.51,
+        "cov90_pct": 87.59,
+        "ih20_auroc_30m": 0.9618,
+        "onset20_auroc_30m": 0.7847
+      },
+      "onnx": {
+        "int8_onnx": "icpig_4h_small_p18_1p5b_int8.onnx",
+        "int8_mb": 15.11,
+        "int8_cpu_b1_ms": 21.74,
+        "int8_max_abs_err": 0.6579,
+        "fp32_max_abs_err": 1e-05,
+        "int8_test_barcelona_crps": 2.2905,
+        "int8_test_barcelona_mae": 3.5931,
+        "int8_test_barcelona_ih20": 0.9491,
+        "int8_ext_charis_crps": 3.7924,
+        "int8_ext_charis_mae": 5.8138,
+        "int8_ext_charis_ih20": 0.9613
+      }
+    },
+    "icpig_4h_small_p18_72hmu": {
+      "val": {
+        "crps": 2.0074,
+        "mae": 3.107,
+        "skill_pct": 15.75,
+        "cov90_pct": 86.09,
+        "ih20_auroc_30m": 0.952,
+        "onset20_auroc_30m": 0.772
+      },
+      "test": {
+        "crps": 1.7099,
+        "mae": 2.7729,
+        "skill_pct": 17.99,
+        "cov90_pct": 87.96,
+        "ih20_auroc_30m": 0.9471,
+        "onset20_auroc_30m": 0.807
+      },
+      "test_barcelona": {
+        "crps": 2.4577,
+        "mae": 3.8063,
+        "skill_pct": 5.94,
+        "cov90_pct": 83.82,
+        "ih20_auroc_30m": 0.9514,
+        "onset20_auroc_30m": 0.7502
+      },
+      "ext_mimic4": {
+        "crps": 1.6853,
+        "mae": 2.6695,
+        "skill_pct": 13.45,
+        "cov90_pct": 86.26,
+        "ih20_auroc_30m": 0.9757,
+        "onset20_auroc_30m": 0.7718
+      },
+      "ext_charis": {
+        "crps": 3.8438,
+        "mae": 5.8596,
+        "skill_pct": 6.55,
+        "cov90_pct": 86.88,
+        "ih20_auroc_30m": 0.9619,
+        "onset20_auroc_30m": 0.7883
+      },
+      "onnx": {
+        "int8_onnx": "icpig_4h_small_p18_72hmu_int8.onnx",
+        "int8_mb": 15.11,
+        "int8_cpu_b1_ms": 28.96,
+        "int8_max_abs_err": 0.511,
+        "fp32_max_abs_err": 1.3e-05,
+        "int8_test_barcelona_crps": 2.4664,
+        "int8_test_barcelona_mae": 3.8179,
+        "int8_test_barcelona_ih20": 0.9506,
+        "int8_ext_charis_crps": 3.8477,
+        "int8_ext_charis_mae": 5.8676,
+        "int8_ext_charis_ih20": 0.9622
+      }
+    },
+    "icpig_4h_nano_p18_1p5b": {
+      "val": {
+        "crps": 1.9773,
+        "mae": 3.0768,
+        "skill_pct": 16.57,
+        "cov90_pct": 87.8,
+        "ih20_auroc_30m": 0.9549,
+        "onset20_auroc_30m": 0.7869
+      },
+      "test": {
+        "crps": 1.7034,
+        "mae": 2.7682,
+        "skill_pct": 18.13,
+        "cov90_pct": 89.26,
+        "ih20_auroc_30m": 0.9499,
+        "onset20_auroc_30m": 0.8157
+      },
+      "test_barcelona": {
+        "crps": 2.3346,
+        "mae": 3.6921,
+        "skill_pct": 8.76,
+        "cov90_pct": 87.18,
+        "ih20_auroc_30m": 0.9512,
+        "onset20_auroc_30m": 0.7406
+      },
+      "ext_mimic4": {
+        "crps": 1.6869,
+        "mae": 2.6678,
+        "skill_pct": 13.51,
+        "cov90_pct": 87.58,
+        "ih20_auroc_30m": 0.9737,
+        "onset20_auroc_30m": 0.7528
+      },
+      "ext_charis": {
+        "crps": 3.8919,
+        "mae": 5.9506,
+        "skill_pct": 5.1,
+        "cov90_pct": 86.4,
+        "ih20_auroc_30m": 0.9617,
+        "onset20_auroc_30m": 0.7836
+      },
+      "onnx": {
+        "int8_onnx": "icpig_4h_nano_p18_1p5b_int8.onnx",
+        "int8_mb": 5.39,
+        "int8_cpu_b1_ms": 11.11,
+        "int8_max_abs_err": 0.6249,
+        "fp32_max_abs_err": 1e-05,
+        "int8_test_barcelona_crps": 2.3359,
+        "int8_test_barcelona_mae": 3.6838,
+        "int8_test_barcelona_ih20": 0.9515,
+        "int8_ext_charis_crps": 3.892,
+        "int8_ext_charis_mae": 5.9364,
+        "int8_ext_charis_ih20": 0.9614
+      }
+    }
+  },
+  "gpu_single_model_champions": {
+    "1m_#98_48h_r64_l2sp": {
+      "val": {
+        "crps": 1.4505,
+        "mae": 2.1812,
+        "skill_pct": 15.6,
+        "cov90_pct": 88.58,
+        "ih20_auroc_30m": 0.9661,
+        "onset20_auroc_30m": 0.8479
+      },
+      "test": {
+        "crps": 1.3322,
+        "mae": 2.1033,
+        "skill_pct": 17.07,
+        "cov90_pct": 89.29,
+        "ih20_auroc_30m": 0.9686,
+        "onset20_auroc_30m": 0.8899
+      },
+      "test_barcelona": {
+        "crps": 1.5436,
+        "mae": 2.3028,
+        "skill_pct": 13.14,
+        "cov90_pct": 87.17,
+        "ih20_auroc_30m": 0.9634,
+        "onset20_auroc_30m": 0.8065
+      },
+      "ext_mimic4": {
+        "crps": 1.2395,
+        "mae": 1.8858,
+        "skill_pct": 14.62,
+        "cov90_pct": 87.68,
+        "ih20_auroc_30m": 0.9855,
+        "onset20_auroc_30m": 0.8851
+      },
+      "ext_charis": {
+        "crps": 2.5527,
+        "mae": 3.9447,
+        "skill_pct": 12.37,
+        "cov90_pct": 87.13,
+        "ih20_auroc_30m": 0.9633,
+        "onset20_auroc_30m": 0.8108
+      }
+    },
+    "1m_#101_48h_r128_l2sp": {
+      "val": {
+        "crps": 1.4482,
+        "mae": 2.1826,
+        "skill_pct": 15.55,
+        "cov90_pct": 88.7,
+        "ih20_auroc_30m": 0.9658,
+        "onset20_auroc_30m": 0.8465
+      },
+      "test": {
+        "crps": 1.3326,
+        "mae": 2.105,
+        "skill_pct": 17.0,
+        "cov90_pct": 89.34,
+        "ih20_auroc_30m": 0.9685,
+        "onset20_auroc_30m": 0.8895
+      },
+      "test_barcelona": {
+        "crps": 1.5331,
+        "mae": 2.2949,
+        "skill_pct": 13.43,
+        "cov90_pct": 87.41,
+        "ih20_auroc_30m": 0.9629,
+        "onset20_auroc_30m": 0.8032
+      },
+      "ext_mimic4": {
+        "crps": 1.2373,
+        "mae": 1.8856,
+        "skill_pct": 14.63,
+        "cov90_pct": 87.87,
+        "ih20_auroc_30m": 0.9848,
+        "onset20_auroc_30m": 0.8794
+      },
+      "ext_charis": {
+        "crps": 2.5456,
+        "mae": 3.9398,
+        "skill_pct": 12.48,
+        "cov90_pct": 87.27,
+        "ih20_auroc_30m": 0.9631,
+        "onset20_auroc_30m": 0.8079
+      }
+    },
+    "1m_#102_48h_r64_l2sp_reg": {
+      "val": {
+        "crps": 1.4589,
+        "mae": 2.1868,
+        "skill_pct": 15.39,
+        "cov90_pct": 88.53,
+        "ih20_auroc_30m": 0.9646,
+        "onset20_auroc_30m": 0.8399
+      },
+      "test": {
+        "crps": 1.3382,
+        "mae": 2.1135,
+        "skill_pct": 16.67,
+        "cov90_pct": 88.76,
+        "ih20_auroc_30m": 0.9661,
+        "onset20_auroc_30m": 0.8803
+      },
+      "test_barcelona": {
+        "crps": 1.5278,
+        "mae": 2.2794,
+        "skill_pct": 14.02,
+        "cov90_pct": 87.51,
+        "ih20_auroc_30m": 0.9613,
+        "onset20_auroc_30m": 0.7932
+      },
+      "ext_mimic4": {
+        "crps": 1.2423,
+        "mae": 1.8913,
+        "skill_pct": 14.37,
+        "cov90_pct": 88.63,
+        "ih20_auroc_30m": 0.9853,
+        "onset20_auroc_30m": 0.8912
+      },
+      "ext_charis": {
+        "crps": 2.5501,
+        "mae": 3.9238,
+        "skill_pct": 12.84,
+        "cov90_pct": 87.28,
+        "ih20_auroc_30m": 0.9608,
+        "onset20_auroc_30m": 0.8056
+      }
+    },
+    "10s_#105_12h_r64_l2sp": {
+      "val": {
+        "crps": 1.3738,
+        "mae": 1.9299,
+        "skill_pct": 14.74,
+        "cov90_pct": 88.65,
+        "ih20_auroc_30m": 0.9909,
+        "onset20_auroc_30m": 0.9206
+      },
+      "test": {
+        "crps": 1.0784,
+        "mae": 1.6011,
+        "skill_pct": 20.79,
+        "cov90_pct": 87.07,
+        "ih20_auroc_30m": 0.9871,
+        "onset20_auroc_30m": 0.9433
+      },
+      "test_barcelona": {
+        "crps": 1.2399,
+        "mae": 1.787,
+        "skill_pct": 17.14,
+        "cov90_pct": 87.82,
+        "ih20_auroc_30m": 0.9913,
+        "onset20_auroc_30m": 0.916
+      },
+      "ext_mimic4": {
+        "crps": 1.0585,
+        "mae": 1.5918,
+        "skill_pct": 14.05,
+        "cov90_pct": 88.87,
+        "ih20_auroc_30m": 0.9884,
+        "onset20_auroc_30m": 0.8737
+      },
+      "ext_charis": {
+        "crps": 2.6208,
+        "mae": 3.872,
+        "skill_pct": 17.82,
+        "cov90_pct": 88.39,
+        "ih20_auroc_30m": 0.986,
+        "onset20_auroc_30m": 0.9004
+      }
+    },
+    "4h_#75_96h_r32_nm_reg": {
+      "val": {
+        "crps": 1.9752,
+        "mae": 3.0614,
+        "skill_pct": 16.99,
+        "cov90_pct": 87.1,
+        "ih20_auroc_30m": 0.9616,
+        "onset20_auroc_30m": 0.8229
+      },
+      "test": {
+        "crps": 1.679,
+        "mae": 2.72,
+        "skill_pct": 19.56,
+        "cov90_pct": 88.5,
+        "ih20_auroc_30m": 0.9573,
+        "onset20_auroc_30m": 0.847
+      },
+      "test_barcelona": {
+        "crps": 2.3717,
+        "mae": 3.6733,
+        "skill_pct": 9.22,
+        "cov90_pct": 86.03,
+        "ih20_auroc_30m": 0.9553,
+        "onset20_auroc_30m": 0.7879
+      },
+      "ext_mimic4": {
+        "crps": 1.7092,
+        "mae": 2.7222,
+        "skill_pct": 11.75,
+        "cov90_pct": 87.12,
+        "ih20_auroc_30m": 0.9769,
+        "onset20_auroc_30m": 0.7873
+      },
+      "ext_charis": {
+        "crps": 3.6652,
+        "mae": 5.4857,
+        "skill_pct": 12.51,
+        "cov90_pct": 87.86,
+        "ih20_auroc_30m": 0.9661,
+        "onset20_auroc_30m": 0.8148
+      }
+    },
+    "4h_#103_96h_r512_1600_l2sp": {
+      "val": {
+        "crps": 1.9671,
+        "mae": 3.0565,
+        "skill_pct": 17.12,
+        "cov90_pct": 87.16,
+        "ih20_auroc_30m": 0.9597,
+        "onset20_auroc_30m": 0.8126
+      },
+      "test": {
+        "crps": 1.6834,
+        "mae": 2.7312,
+        "skill_pct": 19.22,
+        "cov90_pct": 88.44,
+        "ih20_auroc_30m": 0.953,
+        "onset20_auroc_30m": 0.8298
+      },
+      "test_barcelona": {
+        "crps": 2.2781,
+        "mae": 3.5369,
+        "skill_pct": 12.59,
+        "cov90_pct": 87.07,
+        "ih20_auroc_30m": 0.9564,
+        "onset20_auroc_30m": 0.7858
+      },
+      "ext_mimic4": {
+        "crps": 1.7011,
+        "mae": 2.7027,
+        "skill_pct": 12.38,
+        "cov90_pct": 87.56,
+        "ih20_auroc_30m": 0.9767,
+        "onset20_auroc_30m": 0.7854
+      },
+      "ext_charis": {
+        "crps": 3.603,
+        "mae": 5.4263,
+        "skill_pct": 13.46,
+        "cov90_pct": 87.65,
+        "ih20_auroc_30m": 0.9663,
+        "onset20_auroc_30m": 0.8169
+      }
+    },
+    "4h_#104_96h_1p5b_r256_l2sp": {
+      "val": {
+        "crps": 1.9827,
+        "mae": 3.0743,
+        "skill_pct": 16.64,
+        "cov90_pct": 87.45,
+        "ih20_auroc_30m": 0.9654,
+        "onset20_auroc_30m": 0.8425
+      },
+      "test": {
+        "crps": 1.6907,
+        "mae": 2.7404,
+        "skill_pct": 18.95,
+        "cov90_pct": 88.43,
+        "ih20_auroc_30m": 0.9604,
+        "onset20_auroc_30m": 0.8571
+      },
+      "test_barcelona": {
+        "crps": 2.3115,
+        "mae": 3.6014,
+        "skill_pct": 11.0,
+        "cov90_pct": 86.8,
+        "ih20_auroc_30m": 0.9603,
+        "onset20_auroc_30m": 0.7944
+      },
+      "ext_mimic4": {
+        "crps": 1.7139,
+        "mae": 2.7473,
+        "skill_pct": 10.93,
+        "cov90_pct": 88.51,
+        "ih20_auroc_30m": 0.9777,
+        "onset20_auroc_30m": 0.7955
+      },
+      "ext_charis": {
+        "crps": 3.6138,
+        "mae": 5.4046,
+        "skill_pct": 13.81,
+        "cov90_pct": 86.56,
+        "ih20_auroc_30m": 0.9665,
+        "onset20_auroc_30m": 0.819
+      }
+    }
+  },
+  "live_space_demo_eval": [
+    {
+      "id": "charis6",
+      "title": "Onset of hypertension",
+      "dataset": "charis",
+      "datasetName": "CHARIS",
+      "n": 2759,
+      "n_eval_pts": 176,
+      "mae_all": 2.037,
+      "pers_mae_all": 1.972,
+      "skill_all": -0.0327,
+      "cov90_all": 0.8235,
+      "mae_15": 1.409,
+      "pers_15": 1.426,
+      "mae_30": 2.038,
+      "pers_30": 1.984,
+      "mae_60": 3.033,
+      "pers_60": 2.891
+    },
+    {
+      "id": "charis1",
+      "title": "Plateau waves",
+      "dataset": "charis",
+      "datasetName": "CHARIS",
+      "n": 4079,
+      "n_eval_pts": 173,
+      "mae_all": 4.625,
+      "pers_mae_all": 4.732,
+      "skill_all": 0.0225,
+      "cov90_all": 0.8432,
+      "mae_15": 3.565,
+      "pers_15": 3.322,
+      "mae_30": 5.052,
+      "pers_30": 4.935,
+      "mae_60": 6.166,
+      "pers_60": 6.968
+    },
+    {
+      "id": "charis7",
+      "title": "Repeated crises",
+      "dataset": "charis",
+      "datasetName": "CHARIS",
+      "n": 2880,
+      "n_eval_pts": 173,
+      "mae_all": 2.33,
+      "pers_mae_all": 2.985,
+      "skill_all": 0.2195,
+      "cov90_all": 0.8672,
+      "mae_15": 1.972,
+      "pers_15": 2.528,
+      "mae_30": 2.446,
+      "pers_30": 3.134,
+      "mae_60": 2.774,
+      "pers_60": 3.838
+    },
+    {
+      "id": "charis13",
+      "title": "Transient spikes",
+      "dataset": "charis",
+      "datasetName": "CHARIS",
+      "n": 4739,
+      "n_eval_pts": 178,
+      "mae_all": 2.97,
+      "pers_mae_all": 3.423,
+      "skill_all": 0.1323,
+      "cov90_all": 0.8573,
+      "mae_15": 2.827,
+      "pers_15": 2.988,
+      "mae_30": 3.26,
+      "pers_30": 3.744,
+      "mae_60": 3.62,
+      "pers_60": 4.356
+    },
+    {
+      "id": "vitals_01657",
+      "title": "Full hemodynamics",
+      "dataset": "barcelona",
+      "datasetName": "Barcelona SICU",
+      "n": 2880,
+      "n_eval_pts": 173,
+      "mae_all": 2.504,
+      "pers_mae_all": 2.97,
+      "skill_all": 0.1572,
+      "cov90_all": 0.8752,
+      "mae_15": 1.93,
+      "pers_15": 2.17,
+      "mae_30": 2.507,
+      "pers_30": 3.001,
+      "mae_60": 3.096,
+      "pers_60": 4.087
+    },
+    {
+      "id": "vitals_01140",
+      "title": "Late decompensation",
+      "dataset": "barcelona",
+      "datasetName": "Barcelona SICU",
+      "n": 1297,
+      "n_eval_pts": 118,
+      "mae_all": 2.58,
+      "pers_mae_all": 2.714,
+      "skill_all": 0.0493,
+      "cov90_all": 0.8857,
+      "mae_15": 2.578,
+      "pers_15": 2.696,
+      "mae_30": 2.768,
+      "pers_30": 3.116,
+      "mae_60": 3.176,
+      "pers_60": 3.428
+    },
+    {
+      "id": "vitals_02052",
+      "title": "Stable",
+      "dataset": "barcelona",
+      "datasetName": "Barcelona SICU",
+      "n": 1431,
+      "n_eval_pts": 132,
+      "mae_all": 1.197,
+      "pers_mae_all": 1.337,
+      "skill_all": 0.1048,
+      "cov90_all": 0.9255,
+      "mae_15": 0.955,
+      "pers_15": 1.1,
+      "mae_30": 1.305,
+      "pers_30": 1.442,
+      "mae_60": 1.564,
+      "pers_60": 1.654
+    }
+  ]
+}
