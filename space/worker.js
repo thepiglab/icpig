@@ -17,7 +17,9 @@ self.onmessage = async (e) => {
   try {
     if (m.type === 'init') {
       L = m.ctx;
-      session = await ort.InferenceSession.create(m.url, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
+      const bytes = await download(m.url, m.size);
+      self.postMessage({ type: 'progress', stage: 'start' });
+      session = await ort.InferenceSession.create(bytes, { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
       self.postMessage({ type: 'ready' });
     } else if (m.type === 'sample') {
       sample = m.ch;
@@ -28,6 +30,27 @@ self.onmessage = async (e) => {
     self.postMessage({ type: 'error', message: String(err && err.message || err), fatal: m.type === 'init' });
   }
 };
+
+// Fetch the model file, reporting how much has arrived so the page can show a progress bar.
+async function download(url, sizeHint) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: ${r.status}`);
+  const total = +r.headers.get('content-length') || sizeHint || 0;
+  if (!r.body) return new Uint8Array(await r.arrayBuffer());
+  const reader = r.body.getReader(), parts = [];
+  let got = 0, sent = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    parts.push(value); got += value.length;
+    if (performance.now() - sent > 60) { sent = performance.now(); self.postMessage({ type: 'progress', loaded: got, total }); }
+  }
+  self.postMessage({ type: 'progress', loaded: got, total: Math.max(total, got) });
+  const buf = new Uint8Array(got);
+  let o = 0;
+  for (const p of parts) { buf.set(p, o); o += p.length; }
+  return buf;
+}
 
 async function run({ t, off, tag }) {
   const icp = sample.ICP;

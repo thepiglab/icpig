@@ -39,13 +39,16 @@ let manifest = null;
 
 worker.onmessage = (e) => {
   const m = e.data;
-  if (m.type === 'ready') {
+  if (m.type === 'progress') {
+    showProgress(m);
+  } else if (m.type === 'ready') {
     S.ready = true;
+    document.body.classList.remove('loading-model');
     setStatus();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true);
   } else if (m.type === 'error') {
     S.busy = false;
-    if (m.fatal) { $('#status').textContent = 'Model failed to load'; $('#status').classList.add('err'); }
+    if (m.fatal) { $('#load-lab').textContent = 'The model failed to load. Try reloading the page.'; $('#loading').classList.add('err'); }
     console.error(m.message);
   } else if (m.type === 'result') {
     S.busy = false;
@@ -63,9 +66,25 @@ worker.onmessage = (e) => {
   }
 };
 
-// The header only reports loading and failure; once the model is ready it stays empty.
+// Loading screen: the model download as a bar, then a short start-up while the runtime compiles it.
+function showProgress(m) {
+  const mb = (b) => (b / 1e6).toFixed(1);
+  if (m.stage === 'start') {
+    $('#load-bar').style.width = '100%';
+    $('#load-sub').textContent = 'Starting up';
+    return;
+  }
+  const f = m.total ? Math.min(1, m.loaded / m.total) : 0;
+  $('#load-bar').style.width = `${(f * 100).toFixed(1)}%`;
+  $('#load-sub').textContent = m.total ? `${mb(Math.min(m.loaded, m.total))} of ${mb(m.total)} MB` : `${mb(m.loaded)} MB`;
+}
+
+// Header, right: loading, then the model's size and how long one forecast takes on this device.
 function setStatus() {
-  if (S.ready) $('#status').textContent = '';
+  if (!S.ready || !manifest) return;
+  const ms = S.ms == null ? '' : ` · ${S.ms < 10 ? S.ms.toFixed(1) : Math.round(S.ms)} ms per forecast`;
+  const txt = `${manifest.params} parameters${ms}`;
+  if ($('#status').textContent !== txt) $('#status').textContent = txt;
 }
 
 function insertSorted(a, v) {
@@ -133,7 +152,7 @@ function buildSampleList() {
       nav.append(h);
     }
     const b = document.createElement('button');
-    b.textContent = s.title;
+    b.innerHTML = `${s.title}<span>${Math.round(s.n / 60)} h</span>`;
     const cv = document.createElement('canvas');
     b.append(cv);
     b.onclick = () => selectSample(i);
@@ -195,10 +214,12 @@ let LAY = null;
 
 function layoutRows() {
   const nStrips = S.strips.length;
-  const room = innerHeight - 440 - nStrips * 48;
+  const room = innerHeight - 480 - nStrips * 48;
   const rows = { icp: { y: 6, h: innerWidth < 560 ? 230 : Math.max(250, Math.min(520, room)) } };
   let y = rows.icp.y + rows.icp.h + 10;
-  rows.risk = { y, h: 8 }; y += 8 + 10;
+  rows.risk = { y, h: 8 }; y += 8 + 8;
+  const lh = Math.max(22, $('#legend').offsetHeight);   // the legend wraps onto more lines on a narrow screen
+  rows.legend = { y, h: lh }; y += lh + 12;
   if (nStrips) { rows.note = { y, h: 20 }; y += 24; }
   rows.strips = S.strips.map((st) => { const r = { y, h: 40, st }; y += 40 + 8; return r; });
   rows.axis = { y: y - 2, h: 20 };
@@ -210,6 +231,7 @@ function buildGutter() {
   LAY = layoutRows();
   const g = $('#gutter');
   g.innerHTML = '';
+  $('#legend').style.marginTop = LAY.legend.y + 'px';
   g.style.height = LAY.total + 'px';
   const icp = document.createElement('div');
   icp.className = 'name'; icp.style.top = LAY.icp.y + 'px';
@@ -233,7 +255,14 @@ function buildGutter() {
 }
 
 function isOff(key) { return S.off.has(key) || (key === 'CPP' && S.off.has('ABPMean')); }
-function syncGutter() { LAY.strips.forEach((r) => r.btn.setAttribute('aria-pressed', !isOff(r.st.key))); }
+function syncGutter() {
+  LAY.strips.forEach((r) => r.btn.setAttribute('aria-pressed', !isOff(r.st.key)));
+  const none = S.off.size === 0, all = S.strips.every((st) => isOff(st.key));
+  document.querySelectorAll('#sees button').forEach((b) => {
+    b.setAttribute('aria-pressed', b.dataset.sees === 'all' ? none : all);
+    b.disabled = !S.strips.length;
+  });
+}
 function toggleStrip(key) {
   if (key === 'CPP' && S.off.has('ABPMean')) return;   // CPP is derived from ABP
   S.off.has(key) ? S.off.delete(key) : S.off.add(key);
@@ -402,7 +431,7 @@ function draw() {
   }
   ctx.strokeStyle = rgba(C.text, 0.12);
   const last = LAY.strips[LAY.strips.length - 1];
-  if (last) line(ctx, Math.round(X(now)) + 0.5, A.y, Math.round(X(now)) + 0.5, last.y + last.h);
+  if (last) line(ctx, Math.round(X(now)) + 0.5, LAY.legend.y + LAY.legend.h + 4, Math.round(X(now)) + 0.5, last.y + last.h);
 
   /* time axis */
   ctx.fillStyle = C.dim; ctx.textAlign = 'center';
@@ -520,14 +549,10 @@ function readout(fan, cur) {
 }
 
 /* ---------- controls ---------- */
-const ICON = {
-  play: '<svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg>',
-  pause: '<svg viewBox="0 0 12 12"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>',
-};
 function setPlaying(p) {
   if (p && S.now >= S.n - 1) S.now = S.samples[S.si].first;
   S.playing = p;
-  $('#play').innerHTML = p ? ICON.pause : ICON.play;
+  $('#play').textContent = p ? 'Pause' : 'Play';
   $('#play').setAttribute('aria-label', p ? 'Pause' : 'Play');
 }
 function setNow(t) { S.now = Math.min(S.n - 1, Math.max(0, t)); S.dirty = true; pump(); }
@@ -535,15 +560,18 @@ function setMode(mode) {
   S.mode = mode;
   document.querySelectorAll('#mode button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === mode));
   if (mode === 'full') setPlaying(false);
-  $('#modehint').textContent = mode === 'live'
-    ? 'The recording plays back as if it were happening now. The model only ever sees what is left of “now”, and forecasts the hour to the right.'
-    : 'The model has forecast every point of the recording, so you can compare against what really happened. Drag the chart to move through it.';
   S.gridPtr = 0; S.dirty = true; pump();
 }
 
 $('#play').onclick = () => setPlaying(!S.playing);
 $('#speed').onchange = (e) => { S.speed = +e.target.value; };
 $('#mode').onclick = (e) => { if (e.target.dataset.mode) setMode(e.target.dataset.mode); };
+$('#sees').onclick = (e) => {
+  const b = e.target.closest('button');
+  if (!b || b.disabled || S.si < 0) return;
+  S.off = new Set(b.dataset.sees === 'icp' ? S.strips.map((st) => st.key) : []);
+  syncGutter(); useCache(); pump();
+};
 $('#lead').onchange = (e) => { S.lead = +e.target.value; S.scoreAt = 0; S.dirty = true; };
 $('#legend').onclick = (e) => {
   const b = e.target.closest('button[data-show]');
@@ -572,6 +600,31 @@ function applyTheme(t) {
 }
 $('#theme').onclick = () => applyTheme({ system: 'light', light: 'dark', dark: 'system' }[themeChoice()]);
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => applyTheme());
+
+// A press always reaches the bottom: a quick tap waits there for the length of the way down before coming back,
+// and a held press stays down until it is let go.
+{
+  const PRESS = '.seg button:not(:disabled), .play, .legend button, .gutter button, .samples button', DOWN_MS = 60;
+  let held = null;
+  const release = () => {
+    if (!held) return;
+    const { el, at } = held;
+    held = null;
+    setTimeout(() => el.classList.remove('down'), Math.max(0, DOWN_MS - (performance.now() - at)));
+  };
+  document.addEventListener('pointerdown', (e) => {
+    const el = e.target.closest && e.target.closest(PRESS);
+    if (!el || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    release();
+    el.classList.add('down');
+    held = { el, at: performance.now() };
+  });
+  for (const t of ['pointerup', 'pointercancel', 'dragstart']) document.addEventListener(t, release);
+  addEventListener('blur', release);
+}
+// a control clicked with the mouse lets go of focus straight away, so nothing stays highlighted
+document.addEventListener('pointerup', (e) => { const el = e.target.closest && e.target.closest('button'); if (el) el.blur(); });
+document.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') e.target.blur(); });
 
 /* tooltips: any element with data-tip, shown after a short hover */
 {
@@ -640,7 +693,6 @@ function frame(ts) {
 }
 
 async function main() {
-  $('#play').innerHTML = ICON.play;
   applyTheme();
   setMode('live');
   const [data, man] = await Promise.all([
@@ -649,7 +701,7 @@ async function main() {
   ]);
   manifest = man; S.H = man.horizon;
   if (man.note) $('#how-note').textContent = `The one loaded right now is an ${man.note}, so expect it to be rough.`;
-  worker.postMessage({ type: 'init', url: new URL(`model/${man.file}`, location.href).href, ctx: man.ctx });
+  worker.postMessage({ type: 'init', url: new URL(`model/${man.file}`, location.href).href, ctx: man.ctx, size: man.sizeMB * 1e6 });
   S.samples = data.samples.map((s) => {
     const f = {}, has = {};
     for (const k in s.ch) { f[k] = toF32(s.ch[k]); has[k] = f[k].some((v) => v === v); }

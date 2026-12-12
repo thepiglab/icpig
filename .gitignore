@@ -8,11 +8,12 @@
 /logs/
 /tmp/
 
-# Local environment & cluster-specific overrides
+# Local environment, runtime notes, & cluster-specific overrides
 venv/
 .venv/
 .claude/
 uv.lock
+local_notes/
 slurm/env.sh
 .sanitize_local_patterns
 .env

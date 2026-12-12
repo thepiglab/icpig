@@ -7,59 +7,76 @@
 <title>ICPig</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="loading-model">
 <div class="screen">
 <header class="top">
   <h1>ICPig</h1>
-  <span class="tag">Intracranial pressure forecasting, running in your browser</span>
-  <span id="status" class="status">Loading model…</span>
+  <span class="tag">Intracranial pressure (ICP) forecasting, running in your browser</span>
+  <span id="status" class="status"></span>
   <button id="theme" class="icon" aria-label="Switch between light and dark"></button>
 </header>
+
+<div id="loading" class="loading" role="status">
+  <div id="load-lab">Loading the forecasting model</div>
+  <div class="track"><i id="load-bar"></i></div>
+  <div id="load-sub" class="sub">&nbsp;</div>
+</div>
 
 <main class="app">
   <nav id="samples" class="samples" aria-label="Recordings"></nav>
 
   <section class="viewer">
     <div class="bar">
-      <div class="seg" id="mode" role="group" aria-label="Mode">
-        <button data-mode="live" aria-pressed="true">Live</button>
-        <button data-mode="full" aria-pressed="false">Full record</button>
-      </div>
-      <button id="play" class="icon" aria-label="Play"></button>
-      <label class="speed">
-        <select id="speed" aria-label="Playback speed">
-          <option value="5">5 min/s</option>
-          <option value="20" selected>20 min/s</option>
-          <option value="60">1 h/s</option>
-        </select>
-      </label>
-      <span id="clock" class="clock"></span>
-      <span id="progress" class="progress"></span>
-    </div>
-    <p id="modehint" class="modehint"></p>
-
-    <div class="legend" id="legend">
-      <button data-show="meas" aria-pressed="true" data-tip="The pressure actually recorded at the bedside. Click to hide or show."><i class="sw meas"></i>Measured ICP</button>
-      <button data-show="fan" aria-pressed="true" data-tip="The model's forecast from “now”: the line is its best guess, the shading is the range it expects (50%, 80% and 90% bands). Click to hide or show."><i class="sw fan"></i>Forecast, next 60 min</button>
-      <span class="grp">
-        <button data-show="trace" aria-pressed="true" data-tip="Hindsight check. For every past moment, this is what the model had predicted for it that long beforehand. The closer it hugs the measured line, the better the forecasts were. Click to hide or show."><i class="sw trace"></i>What it had predicted</button>
-        <select id="lead" aria-label="How long before each moment the prediction was made">
-          <option value="1">1 min</option>
-          <option value="5" selected>5 min</option>
-          <option value="15">15 min</option>
-          <option value="30">30 min</option>
-          <option value="60">60 min</option>
-        </select>
-        <span>before</span>
+      <span class="pair"><span class="lab">Forecast</span>
+        <span class="fixed" data-tip="Intracranial pressure, one value per minute, forecast with a range for each of the next 60 minutes.">intracranial pressure</span>
       </span>
-      <span class="grp" data-tip="The red strip under the chart. At each moment, how likely the model thought it was that ICP would reach 20 mmHg within the following hour. Pale means unlikely, solid red means almost certain."><i class="sw risk"></i>Risk of reaching 20 mmHg within the hour</span>
+      <span class="pair"><span class="lab">Next</span>
+        <span class="fixed">1 hour</span>
+      </span>
+      <span class="pair"><span class="lab">Model sees</span>
+        <div class="seg" id="sees" role="group" aria-label="What the model sees">
+          <button data-sees="all" aria-pressed="true" data-tip="ICP plus every other vital the monitor recorded for this patient.">ICP and other vitals</button>
+          <button data-sees="icp" aria-pressed="false" data-tip="Every other vital is withheld, so the model has only ICP's own history to go on. You can also withhold vitals one at a time by clicking their names under the chart.">ICP only</button>
+        </div>
+      </span>
     </div>
 
     <div class="stage">
-      <div class="g-over">record</div>
-      <canvas id="overview"></canvas>
+      <button id="play" class="play" aria-label="Play">Play</button>
+      <canvas id="overview" aria-label="Whole recording. Drag to jump."></canvas>
+      <div class="cap">
+        <span id="clock" class="clock"></span>
+        <span id="progress" class="progress"></span>
+        <span class="right">
+          <span class="seg" id="mode" role="group" aria-label="Mode">
+            <button data-mode="live" aria-pressed="true" data-tip="The recording plays back as if it were happening now. The model only ever sees what is left of “now”, and forecasts the hour to the right.">live</button>
+            <button data-mode="full" aria-pressed="false" data-tip="The model forecasts every part of the recording, so you can drag through it and compare against what really happened.">full record</button>
+          </span>
+          <select id="speed" class="speed" aria-label="Playback speed">
+            <option value="5">5 min/s</option>
+            <option value="20" selected>20 min/s</option>
+            <option value="60">1 h/s</option>
+          </select>
+        </span>
+      </div>
       <div id="gutter" class="gutter"></div>
-      <canvas id="detail"></canvas>
+      <canvas id="detail" aria-label="The forecast, the risk strip and the other vitals. Drag to move through the recording."></canvas>
+      <div class="legend" id="legend">
+        <button data-show="meas" aria-pressed="true" data-tip="Intracranial pressure as recorded at the bedside. Click to hide or show."><i class="sw meas"></i>measured</button>
+        <button data-show="fan" aria-pressed="true" data-tip="The model's forecast from “now”: the line is its best guess, the shading is the range it expects (50%, 80% and 90% bands). Click to hide or show."><i class="sw fan"></i>forecast</button>
+        <span class="grp">
+          <button data-show="trace" aria-pressed="true" data-tip="Hindsight check. For every past moment, this is what the model had predicted for it that long beforehand. The closer it hugs the measured line, the better the forecasts were. Click to hide or show."><i class="sw trace"></i>what it had predicted</button>
+          <select id="lead" aria-label="How long before each moment the prediction was made">
+            <option value="1">1 min</option>
+            <option value="5" selected>5 min</option>
+            <option value="15">15 min</option>
+            <option value="30">30 min</option>
+            <option value="60">60 min</option>
+          </select>
+          <span>before</span>
+        </span>
+        <span class="grp" data-tip="The red strip under the chart. At each moment, how likely the model thought it was that ICP would reach 20 mmHg within the following hour. Pale means unlikely, solid red means almost certain."><i class="sw risk"></i>risk of reaching 20 within 1 h</span>
+      </div>
     </div>
   </section>
 
